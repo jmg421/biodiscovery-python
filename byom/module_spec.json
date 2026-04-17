@@ -1,0 +1,42 @@
+{
+  "moduleType": "SCORE",
+  "inputs": {
+    "target_sequences": {
+      "displayName": "Target Protein Sequences",
+      "description": "Protein sequences (FASTA) to score for pathway relevance.",
+      "type": "file",
+      "extensions": [".fasta", ".fa"],
+      "required": true
+    },
+    "pathway": {
+      "displayName": "Pathway Context",
+      "description": "Disease or biological pathway to score against.",
+      "type": "string",
+      "required": true
+    },
+    "organism": {
+      "displayName": "Organism",
+      "description": "Target organism for pathway lookup.",
+      "type": "enum",
+      "values": ["human", "mouse", "rat"],
+      "required": false
+    }
+  },
+  "outputs": {
+    "pathway_scores": {
+      "displayName": "Pathway Relevance Scores",
+      "description": "Per-sequence pathway centrality, druggability, and consensus scores.",
+      "type": "scoreResults",
+      "filename": "pathway_scores.csv",
+      "columns": [
+        {"name": "sequence_id", "type": "string"},
+        {"name": "gene_symbol", "type": "string"},
+        {"name": "pathway_centrality", "type": "float"},
+        {"name": "druggability_score", "type": "float"},
+        {"name": "literature_mentions", "type": "int"},
+        {"name": "consensus_score", "type": "float"},
+        {"name": "rationale", "type": "string"}
+      ]
+    }
+  }
+}
