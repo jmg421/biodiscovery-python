@@ -61,17 +61,37 @@ To get your credentials:
 3. Find the `/getcredentials` response
 4. Copy `applicationId`, `credentials.accessKeyId`, `credentials.secretAccessKey`, `credentials.sessionToken`
 
-## API Coverage
+## API Coverage (v0.2.0 — 55 methods)
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `get_project()` | `getproject` | Get project details |
-| `get_experiment()` | `getexperiment` | Get experiment details + parameters |
-| `get_module()` | `gethostedmodule` | Get module info + IO specification |
-| `get_recipe()` | `gethostedrecipe` | Get recipe DAG definition |
-| `list_wetlab_orders()` | `listwetlaborders` | List CRO orders for an experiment |
-| `get_user_details()` | `getuserdetails` | Get current user info |
-| `list_feature_flags()` | `listfrontendfeatures` | List enabled platform features |
+### Projects
+`list_projects` · `get_project` · `create_project` · `update_project` · `delete_project`
+
+### Experiments
+`list_experiments` · `get_experiment` · `create_experiment` · `update_experiment` · `delete_experiment` · `start_experiment` · `predict_experiment_configuration`
+
+### Results
+`list_results` · `get_result_data` · `get_result_metadata`
+
+### Jobs
+`list_jobs` · `get_job` · `create_job` · `start_job` · `update_job` · `delete_job`
+
+### Modules & Recipes
+`list_hosted_modules` · `get_module` · `list_hosted_recipes` · `get_recipe` · `list_custom_recipes` · `get_custom_recipe` · `create_custom_recipe` · `update_custom_recipe` · `delete_custom_recipe` · `start_custom_recipe_publish`
+
+### Wet Lab (CRO Integration)
+`list_wetlab_providers` · `list_wetlab_orders` · `get_wetlab_order` · `get_wetlab_order_estimates` · `create_wetlab_order` · `cancel_wetlab_order` · `delete_wetlab_order` · `export_wetlab_order_results`
+
+### Datasets & Files
+`list_datasets` · `get_dataset_metadata` · `import_dataset` · `export_dataset` · `update_dataset` · `start_dataset_multipart_upload` · `resume_dataset_multipart_upload` · `complete_dataset_multipart_upload` · `get_file_metadata` · `export_file` · `delete_file`
+
+### Sharing & Permissions
+`list_resource_permissions` · `create_resource_permission` · `update_resource_permission` · `delete_resource_permission` · `update_principal_permissions` · `list_principals`
+
+### Identity Center
+`list_idc_users` · `list_idc_groups` · `associate_idc_principal` · `disassociate_idc_principal`
+
+### Account
+`get_user_details` · `list_feature_flags` · `get_usage`
 
 ## Module Catalog
 
@@ -114,12 +134,13 @@ Amazon Bio Discovery designs antibodies. But *which* target should you design ag
 
 ## Contributing
 
-This is an early-stage SDK built from reverse-engineering the Bio Discovery web application. Contributions welcome:
+Contributions welcome:
 
-- Additional endpoint coverage (create project, run experiment, upload files)
 - Async client (`httpx.AsyncClient`)
 - CLI tool
 - Better credential management (browser cookie extraction, SSO flow)
+- Response model coverage for newer endpoints
+- Integration examples and notebooks
 
 ## License
 
